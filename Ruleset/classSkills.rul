@@ -3253,7 +3253,7 @@ extraStrings:
       STR_SOUL_STEAL: Soul Steal
       STR_SNAP_SHOT: Fire
       STR_SOUL_STEAL_HIT_MESSAGE: 'Soul Steal: {0}>{1}'
-      STR_SHOT_TYPE_SNAP: Default
+      STR_SHOT_TYPE_SNAP: Burst (x{0})
       STR_TIME_UNITS_RESERVED_FOR_SNAP_SHOT: Time Units reserved for firing
       STR_DAMAGE_ARMOR_PIERCING: PROJECTILE
       STR_DAMAGE_INCENDIARY: INCENDIARY

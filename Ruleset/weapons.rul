@@ -550,6 +550,21 @@ items:
     battleType: 2
     invWidth: 2
     invHeight: 1
+
+  - ignore: STR_AMMO_RECHARGE_SCRIPT # Dummy item for ammo recharge script
+    scripts: &AmmoRecharge
+      newTurnItem: |
+        var int fuse;
+        var int clipsize;
+        item.getFuseTimer fuse;
+        if gt fuse 0;
+          item.setFuseTimer -1;
+          item.setFuseEnabled 0;
+          item.getAmmoQuantityMax clipsize;
+          item.setAmmoQuantity clipsize;
+        end;
+        return;
+
   - type: STR_XCOM_LASER_PISTOL
     categories: [STR_SOLDIER_GEAR, STR_WEAPONS_AND_AMMO]
     requires:
@@ -577,17 +592,8 @@ items:
     primeActionName: STR_LASER_RECHARGE
     primeActionMessage: STR_LASER_RECHARGE_MESSAGE
     clipSize: 12
-    scripts:
-      newTurnItem: |
-        var int temp;
-        item.getFuseTimer temp;
-        if gt temp 0;
-          item.setFuseTimer -1;
-          item.setFuseEnabled 0;
-          item.setAmmoQuantity 12;
-          debug_log "Recharged Laser Pistol" item;
-        end;
-        return;
+    isAmmoRechargeable: true
+    scripts: *AmmoRecharge
     power: 40
     damageType: 4
     damageAlter:
@@ -633,18 +639,9 @@ items:
     fuseType: 2
     primeActionName: STR_LASER_RECHARGE
     primeActionMessage: STR_LASER_RECHARGE_MESSAGE
-    clipSize: 19
-    scripts:
-      newTurnItem: |
-        var int temp;
-        item.getFuseTimer temp;
-        if gt temp 0;
-          item.setFuseTimer -1;
-          item.setFuseEnabled 0;
-          item.setAmmoQuantity 19;
-          debug_log "Recharged Scatter Laser Rifle" item;
-        end;
-        return;
+    clipSize: 20
+    isAmmoRechargeable: true
+    scripts: *AmmoRecharge
     tuSnap: 50
     tuAimed: 60
     tuAuto: 0
@@ -698,17 +695,8 @@ items:
     primeActionName: STR_LASER_RECHARGE
     primeActionMessage: STR_LASER_RECHARGE_MESSAGE
     clipSize: 6
-    scripts:
-      newTurnItem: |
-        var int temp;
-        item.getFuseTimer temp;
-        if gt temp 0;
-          item.setFuseTimer -1;
-          item.setFuseEnabled 0;
-          item.setAmmoQuantity 6;
-          debug_log "Recharged Scatter Laser" item;
-        end;
-        return;
+    isAmmoRechargeable: true
+    scripts: *AmmoRecharge
     accuracySnap: 90
 #    accuracyAimed: 110
 #    accuracyAuto: 80
@@ -765,17 +753,8 @@ items:
     primeActionName: STR_LASER_RECHARGE
     primeActionMessage: STR_LASER_RECHARGE_MESSAGE
     clipSize: 5
-    scripts:
-      newTurnItem: |
-        var int temp;
-        item.getFuseTimer temp;
-        if gt temp 0;
-          item.setFuseTimer -1;
-          item.setFuseEnabled 0;
-          item.setAmmoQuantity 5;
-          debug_log "Recharged Laser Sniper" item;
-        end;
-        return;
+    isAmmoRechargeable: true
+    scripts: *AmmoRecharge
     power: 70
     damageType: 4
     damageAlter:
@@ -816,18 +795,9 @@ items:
     fuseType: 2
     primeActionName: STR_LASER_RECHARGE
     primeActionMessage: STR_LASER_RECHARGE_MESSAGE
-    clipSize: 21
-    scripts:
-      newTurnItem: |
-        var int temp;
-        item.getFuseTimer temp;
-        if gt temp 0;
-          item.setFuseTimer -1;
-          item.setFuseEnabled 0;
-          item.setAmmoQuantity 21;
-          debug_log "Recharged Heavy Laser" item;
-        end;
-        return;
+    clipSize: 30
+    isAmmoRechargeable: true
+    scripts: *AmmoRecharge
     size: 0.3
     costSell: 0
     costBuy: 0 #45000
@@ -1582,11 +1552,11 @@ extraStrings:
         core in a microthin magnetic field, enabling devastating melee that are capable
         of setting enemies aflame.
       STR_RIFLE_UFOPEDIA: The standard issue X9 rifle is a very durable field weapon
-        and has seen extensive use over the years.{NEWLINE}{NEWLINE}BURST> 3
+        and has seen extensive use over the years.
       STR_HEAVY_CANNON: Machine Gun
       STR_HEAVY_CANNON_CLIP: Machine Gun Belt
       STR_UFOPAEDIA_CANNON: The Machine Gun is an improved light support weapon, specialized
-        for high volume fire.{NEWLINE}{NEWLINE}BURST> 5
+        for high volume fire.
       STR_SHOTGUN: Shotgun
       STR_SHOTGUN_AMMO: Shotgun Ammo
       STR_UFOPAEDIA_SHOTGUN: We've managed to salvage a variety of standard infantry
@@ -1603,34 +1573,32 @@ extraStrings:
       STR_XCOM_HEAVY_LASER: Heavy Laser
       STR_UFOPAEDIA_HEAVY_LASER: The X3 Heavy Laser requires a supplementary power
         supply that makes it somewhat unwieldy in combat, but it is capable of dealing
-        high amounts of damage.{NEWLINE}{NEWLINE}CHARGES> 21{NEWLINE}{NEWLINE}BURST>
-        5
+        high amounts of damage.
       STR_LASER_PISTOL: Alien Laser Pistol
       STR_LASER_PISTOL_UFOPEDIA: "Compact semi-automatic laser weapon. Maintains accuracy at high rates of fire."
       STR_XCOM_LASER_PISTOL: Laser Pistol
       STR_UFOPAEDIA_XCOM_LASER_PISTOL: The X22 Laser Pistol relies on our latest advancements
         to provide a more powerful sidearm that does not require reloading in the
-        field.{NEWLINE}{NEWLINE}CHARGES> 12
+        field.
       STR_LASER_RIFLE: Alien Laser Rifle
       STR_LASER_RIFLE_UFOPEDIA: "Mid-range laser infantry weapon."
       STR_XCOM_LASER_RIFLE: Laser Rifle
       STR_UFOPAEDIA_XCOM_LASER_RIFLE: The X24 Laser Assault Rifle relies on our latest
         in optics technology to offer a substantial increase in output over the conventional
-        X9 rifle.{NEWLINE}{NEWLINE}CHARGES> 20{NEWLINE}{NEWLINE}BURST> 3
+        X9 rifle.
       STR_LASER_SHOTGUN: Scatter Laser
       STR_UFOPAEDIA_LASER_SHOTGUN: The Scatter Laser is capable of inflicting considerable
-        damage; however, accuracy suffers greatly as the range to target increases.{NEWLINE}{NEWLINE}CHARGES>
-        6
+        damage; however, accuracy suffers greatly as the range to target increases.
       STR_LASER_SNIPER_RIFLE: Laser Sniper Rifle
       STR_UFOPAEDIA_LASER_SNIPER: The Laser Sniper Rifle provides a greater chance
         of inflicting critical damage to enemy targets. However, due to the unwieldy
         nature of this rifle, our soldiers will suffer a penalty when attempting to
-        strike targets at close range.{NEWLINE}{NEWLINE}CHARGES> 5
+        strike targets at close range.
       STR_XCOM_HEAVY_PLASMA: Beam Cannon
       STR_XCOM_HEAVY_PLASMA_CLIP: Beam Cannon Clip
       STR_UFOPAEDIA_PLASMA_CANNON: Devising a more powerful, high-volume beam weapon
         for our Grenadiers required substantial effort, but the firepower it brings
-        is unquestioned.{NEWLINE}{NEWLINE}BURST> 5
+        is unquestioned.
       STR_PLASMA_PISTOL: Alien Plasma Pistol
       STR_PLASMA_PISTOL_CLIP: Alien Plasma Pistol Clip
       STR_XCOM_PLASMA_PISTOL: Beam Pistol
@@ -1644,7 +1612,7 @@ extraStrings:
       STR_UFOPAEDIA_XCOM_PLASMA_RIFLE: Now that we've finally deciphered the aliens'
         devastating weapon technology and can develop beam weapons of our own, we
         can build rifles that will be the match of any enemy our soldiers encounter
-        in the field.{NEWLINE}{NEWLINE}BURST> 3
+        in the field.
       STR_PLASMA_SHOTGUN: Storm Gun
       STR_PLASMA_SHOTGUN_AMMO: Storm Gun Ammo
       STR_UFOPAEDIA_PLASMA_SHOTGUN: The Storm Gun fires a concentrated set of beam
@@ -1688,13 +1656,10 @@ extraStrings:
         our soldiers are trained with these and everyone should be able to handle
         them equally well. Sack the ones who don't.
       STR_UFOPAEDIA_LASER_WEAPON_MECHANICS: Laser Weapons
-      STR_UFOPAEDIA_LASER_WEAPON_MECHANICS_TEXT: These laser based line of weapons
-        is superior in damage compared to their alien counterparts. However these
-        are early prototypes and the energy cells are volatile.{NEWLINE}{NEWLINE}IMPORTANT>{NEWLINE}Our
-        scientist have advised us to never empty a laser energy cell completely. If
-        the energy cell of a prototype laser weapon is emptied, the weapon itself
-        will implode in the hands of our soldiers.{NEWLINE}{NEWLINE}CHARGES>{NEWLINE}Although
-        our laser based line of weapons does not require ammunition, they still require
+      STR_UFOPAEDIA_LASER_WEAPON_MECHANICS_TEXT: These laser based weapons
+        are superior in damage compared to their alien counterparts. However these
+        are early prototypes and the energy cells can require recharging during combat.{NEWLINE}{NEWLINE}CHARGES>{NEWLINE}Although
+        our laser based line of weapons does not require ammunition, but they still require
         recharging. After activation of the RECHARGE mechanism, the weapon glows blue
         and will be recharged on the beginning of your next turn.
       STR_LASER_RECHARGE: Recharge
