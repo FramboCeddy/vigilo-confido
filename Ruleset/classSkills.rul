@@ -723,7 +723,7 @@ skills:
       time: true
     targetMode: 11 # use
     checkHandsOnly: false
-    compatibleWeapons: [STR_MEDI_KIT]
+    compatibleWeapons: [STR_MEDI_KIT, STR_NANO_MEDI_KIT]
   - type: STR_AID_PROTOCOL
     tags:
       SKILL_ID: 41

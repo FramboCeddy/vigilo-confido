@@ -143,6 +143,8 @@ facilities:
   - type: STR_PSIONIC_LABORATORY
     requires:
       - STR_PSI_LAB
+    provideBaseFunc:
+      - STR_PSI_LAB
     spriteShape: 1
     spriteFacility: 31
     buildCost: 12000

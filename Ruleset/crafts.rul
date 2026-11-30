@@ -232,15 +232,36 @@ ufopaedia:
     text: STR_FULL_DEPLOYMENT_UFOPAEDIA
     requires: [STR_FULL_DEPLOYMENT]
     section: STR_XCOM_CRAFT_ARMAMENT
-  - id: STR_SKYRANGER_SIX
+  - id: STR_SKYRANGER
     type_id: 1
-    section: STR_NOT_AVAILABLE
+    section: STR_XCOM_CRAFT_ARMAMENT
+    listOrder: 100
+    requires: [STR_BASIC_DEPLOYMENT]
+    disabledBy: [STR_ADVANCED_DEPLOYMENT1]
     image_id: UP004.SPK
     rect_stats:
       x: 160
       y: 5
       width: 160
-      height: 60
+      height: 70
+    rect_text:
+      x: 5
+      y: 40
+      width: 140
+      height: 100
+    text: STR_SKYRANGER_UFOPEDIA
+  - id: STR_SKYRANGER_SIX
+    type_id: 1
+    section: STR_XCOM_CRAFT_ARMAMENT
+    listOrder: 110
+    requires: [STR_ADVANCED_DEPLOYMENT1]
+    disabledBy: [STR_ADVANCED_DEPLOYMENT2]
+    image_id: UP004.SPK
+    rect_stats:
+      x: 160
+      y: 5
+      width: 160
+      height: 70
     rect_text:
       x: 5
       y: 40
@@ -250,13 +271,16 @@ ufopaedia:
 
   - id: STR_SKYRANGER_TEN
     type_id: 1
-    section: STR_NOT_AVAILABLE
+    section: STR_XCOM_CRAFT_ARMAMENT
+    listOrder: 120
+    requires: [STR_ADVANCED_DEPLOYMENT2]
+    disabledBy: [STR_ADVANCED_DEPLOYMENT3]
     image_id: UP004.SPK
     rect_stats:
       x: 160
       y: 5
       width: 160
-      height: 60
+      height: 70
     rect_text:
       x: 5
       y: 40
@@ -265,13 +289,16 @@ ufopaedia:
     text: STR_SKYRANGER_UFOPEDIA
   - id: STR_SKYRANGER_TWELVE
     type_id: 1
-    section: STR_NOT_AVAILABLE
+    section: STR_XCOM_CRAFT_ARMAMENT
+    listOrder: 130
+    requires: [STR_ADVANCED_DEPLOYMENT3]
+    disabledBy: [STR_FULL_DEPLOYMENT]
     image_id: UP004.SPK
     rect_stats:
       x: 160
       y: 5
       width: 160
-      height: 60
+      height: 70
     rect_text:
       x: 5
       y: 40
@@ -280,13 +307,15 @@ ufopaedia:
     text: STR_SKYRANGER_UFOPEDIA
   - id: STR_SKYRANGER_FOURTEEN
     type_id: 1
-    section: STR_NOT_AVAILABLE
+    section: STR_XCOM_CRAFT_ARMAMENT
+    listOrder: 140
+    requires: [STR_FULL_DEPLOYMENT]
     image_id: UP004.SPK
     rect_stats:
       x: 160
       y: 5
       width: 160
-      height: 60
+      height: 70
     rect_text:
       x: 5
       y: 40
@@ -303,7 +332,7 @@ ufopaedia:
       x: 5
       y: 40
       width: 140
-      height: 60
+      height: 70
     rect_text:
       x: 5
       y: 140
@@ -316,7 +345,7 @@ ufopaedia:
       x: 180
       y: 132
       width: 140
-      height: 60
+      height: 70
     rect_text:
       x: 5
       y: 132
